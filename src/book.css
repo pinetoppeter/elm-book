@@ -1,0 +1,121 @@
+.book {
+    --book-width: 90vw;
+    --book-height: 90vh;
+    --book-shadow: 0 0 10px #000;
+    --page-background-color: #f1e7d9;
+    --page-fold-color-from: #ddd4c8;
+    --page-fold-color-to: rgba(247, 247, 247, 0);
+    --transition-duration: .9s;
+    --transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+    position: relative;
+    width: var(--book-width);
+    max-height: var(--book-height);
+    box-shadow: var(--book-shadow);
+    aspect-ratio: 4/3;
+}
+
+.book-content {
+    position: absolute;
+    inset: 0;
+    perspective: 1200px;
+}
+
+.book-page {
+    position: absolute;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform: rotateY(0deg);
+    transform-origin: 0% 0%;
+    background-color: var(--page-background-color);
+    background-image: linear-gradient(90deg, var(--page-fold-color-from) 0%, var(--page-fold-color-to) 18%);
+    backface-visibility: hidden;
+}
+
+.book-page>div {
+    position: absolute;
+    inset: 0;
+}
+
+.cover {
+    backface-visibility: visible;
+    /* already turned  */
+    transform: rotateY(-180deg);
+}
+
+.book::before {
+    position: absolute;
+    content: "";
+    display: block;
+    width: 110%;
+    height: 110%;
+    background-size: cover;
+    left: -5%;
+    top: -5%;
+    z-index: -10;
+}
+
+.cover>div {
+    /* since the cover is always turned -> turn the text, too */
+    transform: rotateY(180deg);
+}
+
+.turned {
+    transform: rotateY(-180deg);
+    transition: transform var(--transition-duration) var(--transition-timing-function);
+    z-index: 20;
+}
+
+/* turning from left to right */
+.page-left {
+    transform: rotateY(-180deg);
+    backface-visibility: hidden;
+}
+
+.page-left.turned {
+    z-index: 50;
+    transform: rotateY(0);
+    backface-visibility: hidden;
+}
+
+.page-left-back {
+    transform: rotateY(-180deg);
+    backface-visibility: visible;
+}
+
+.page-left-back>div {
+    transform: rotateY(180deg);
+}
+
+.page-left-back.turned {
+    z-index: 30;
+    backface-visibility: visible;
+    transform: rotateY(0);
+}
+
+.page-left-back.turned>div {
+    transform: rotateY(180deg);
+    backface-visibility: visible;
+}
+
+/* turning from right to left */
+.page-right {
+    z-index: 2;
+}
+
+.page-right-back {
+    z-index: 1;
+}
+
+.page-right-back.turned {
+    backface-visibility: visible;
+}
+
+.page-right-back.turned>div {
+    transform: rotateY(180deg);
+    backface-visibility: visible;
+}
+
+.page-last {
+    z-index: 0;
+}
